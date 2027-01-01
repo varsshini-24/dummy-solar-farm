@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>G0295: Solar Farm</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div id="app">
+    <header class="hud-top">
+      <div class="brand">
+        <span class="brand-badge">G0295</span>
+        <h1>Solar Farm</h1>
+      </div>
+
+      <div class="stats-bar">
+        <div class="stat">
+          <span class="stat-label">Credits</span>
+          <span class="stat-value" id="stat-money">$500</span>
+        </div>
+        <div class="stat">
+          <span class="stat-label">Output</span>
+          <span class="stat-value" id="stat-output">0.0 kW</span>
+        </div>
+        <div class="stat">
+          <span class="stat-label">Storage</span>
+          <span class="stat-value" id="stat-storage">0 / 0 kWh</span>
+        </div>
+        <div class="stat">
+          <span class="stat-label">Sun</span>
+          <span class="stat-value" id="stat-sun">100%</span>
+        </div>
+        <div class="stat">
+          <span class="stat-label">Day / Time</span>
+          <span class="stat-value" id="stat-time">Day 1 · 08:00</span>
+        </div>
+      </div>
+
+      <div class="controls-top">
+        <button id="btn-pause" class="ctrl-btn" title="Pause / Resume (Space)">Pause</button>
+        <button id="btn-speed" class="ctrl-btn" title="Toggle speed">1×</button>
+      </div>
+    </header>
+
+    <main class="canvas-wrapper">
+      <canvas id="game-canvas" aria-label="Solar Farm Canvas"></canvas>
+      <div id="toast" class="toast" aria-live="polite"></div>
+    </main>
+
+    <footer class="hud-bottom">
+      <div class="toolbar" id="toolbar">
+        <button class="tool-btn active" data-tool="solar">
+          <span class="tool-key">1</span>
+          <span class="tool-name">Solar Panel</span>
+          <span class="tool-cost">$100 · +5 kW</span>
+        </button>
+        <button class="tool-btn" data-tool="battery">
+          <span class="tool-key">2</span>
+          <span class="tool-name">Battery Bank</span>
+          <span class="tool-cost">$150 · 40 kWh</span>
+        </button>
+        <button class="tool-btn" data-tool="inverter">
+          <span class="tool-key">3</span>
+          <span class="tool-name">Substation</span>
+          <span class="tool-cost">$200 · +25% Eff</span>
+        </button>
+        <button class="tool-btn tool-danger" data-tool="demolish">
+          <span class="tool-key">4</span>
+          <span class="tool-name">Remove</span>
+          <span class="tool-cost">Refund 50%</span>
+        </button>
+      </div>
+      <div class="hint">Click to place · Right-click or 4 to remove · Space to pause</div>
+    </footer>
+  </div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
