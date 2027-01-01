@@ -1,4 +1,13 @@
 import { GRID_COLS, GRID_ROWS } from './config.js';
+import {
+  drawSky,
+  drawAnimatedSun,
+  drawMountains,
+  drawSkyClouds,
+  drawGrassTerrain,
+  drawPerimeterTrees,
+} from './render/environment.js';
+import { drawFarmPlotFrame, drawPlacementTiles } from './render/tiles.js';
 
 export class Renderer {
   constructor(canvas) {
@@ -21,17 +30,18 @@ export class Renderer {
     this.canvas.style.width = `${this.width}px`;
     this.canvas.style.height = `${this.height}px`;
 
-    const padX = 48;
-    const padY = 40;
-    const availW = Math.max(120, this.width - padX * 2);
-    const availH = Math.max(120, this.height - padY * 2);
+    const padX = 96;
+    const padTop = Math.max(115, Math.floor(this.height * 0.24));
+    const padBottom = 28;
+    const availW = Math.max(160, this.width - padX * 2);
+    const availH = Math.max(120, this.height - padTop - padBottom);
     const tile = Math.floor(Math.min(availW / GRID_COLS, availH / GRID_ROWS));
     const w = tile * GRID_COLS;
     const h = tile * GRID_ROWS;
 
     this.board = {
       x: Math.floor((this.width - w) / 2),
-      y: Math.floor((this.height - h) / 2),
+      y: Math.floor(padTop + (availH - h) / 2),
       w,
       h,
       tile,
@@ -52,12 +62,18 @@ export class Renderer {
     const ctx = this.ctx;
     ctx.save();
     ctx.scale(this.dpr, this.dpr);
+    ctx.imageSmoothingEnabled = false;
 
-    this.drawBackground(ctx, state);
-    this.drawGrid(ctx, state);
+    drawSky(ctx, this.width, this.height, state);
+    drawAnimatedSun(ctx, this.width, this.height, state);
+    drawSkyClouds(ctx, this.width, this.height, state);
+    drawMountains(ctx, this.width, this.height, state);
+    drawGrassTerrain(ctx, this.width, this.height, state);
+    drawFarmPlotFrame(ctx, this.board);
+    drawPlacementTiles(ctx, this.board, GRID_COLS, GRID_ROWS, state.sunIntensity);
+    drawPerimeterTrees(ctx, this.board, this.width, this.height, state);
     this.drawBuildings(ctx, state);
     this.drawHover(ctx, state);
-    this.drawClouds(ctx, state);
     this.drawParticles(ctx, state);
 
     ctx.restore();
